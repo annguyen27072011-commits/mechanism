@@ -1,4 +1,7 @@
 let zTop = 1;
+const SNAP = 4; // đổi thành 1 nếu muốn kéo mượt không giật bậc
+
+const snap = (v) => Math.round(v / SNAP) * SNAP;
 
 document.querySelectorAll(".item").forEach((el) => {
   let offsetX = 0;
@@ -16,8 +19,8 @@ document.querySelectorAll(".item").forEach((el) => {
 
   el.addEventListener("pointermove", (e) => {
     if (!el.classList.contains("dragging")) return;
-    el.style.left = `${e.clientX - offsetX}px`;
-    el.style.top = `${e.clientY - offsetY}px`;
+    el.style.left = `${snap(e.clientX - offsetX)}px`;
+    el.style.top = `${snap(e.clientY - offsetY)}px`;
   });
 
   const drop = () => el.classList.remove("dragging");
