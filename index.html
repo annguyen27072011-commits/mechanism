@@ -3,15 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kéo thả vật</title>
+  <title>Tháo ốc thủ công - Pixel</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="hint">Cầm và kéo thả các khối (khi cầm sẽ phóng to 5%)</div>
+  <div class="hud">
+    <div id="status">1) Kéo tua-vít đặt trúng ốc → xoay ngược chiều kim đồng hồ để vặn lỏng.</div>
+    <button id="resetBtn" type="button">Lắp lại</button>
+  </div>
 
-  <div class="item a">Vật 1</div>
-  <div class="item b">Vật 2</div>
-  <div class="item c">Vật 3</div>
+  <!-- Bàn làm việc -->
+  <main class="bench" id="bench">
+    <!-- Thiết bị cần sửa -->
+    <section class="device" id="device">
+      <div class="pcb">
+        <div class="chip">CPU</div>
+        <div class="trace"></div>
+      </div>
+
+      <!-- Nắp vỏ (chỉ kéo được khi tháo hết ốc) -->
+      <div class="lid" id="lid">
+        <span class="lid-label">NẮP VỎ</span>
+      </div>
+
+      <!-- 4 con ốc -->
+      <div class="screw" data-id="1" style="left: 14px; top: 14px;"></div>
+      <div class="screw" data-id="2" style="right: 14px; top: 14px;"></div>
+      <div class="screw" data-id="3" style="left: 14px; bottom: 14px;"></div>
+      <div class="screw" data-id="4" style="right: 14px; bottom: 14px;"></div>
+    </section>
+
+    <!-- Khay đựng ốc -->
+    <section class="tray" id="tray">
+      <div class="tray-title">KHAY ỐC (<span id="trayCount">0</span>/4)</div>
+    </section>
+
+    <!-- Tua-vít (có thể kéo thả + xoay khi gắn vào ốc) -->
+    <div class="tool" id="screwdriver" title="Tua-vít">
+      <div class="handle"></div>
+      <div class="shaft"></div>
+      <div class="tip"></div>
+    </div>
+  </main>
 
   <script src="./app.js" defer></script>
 </body>
